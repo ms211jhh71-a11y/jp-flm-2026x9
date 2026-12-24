@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d5f47">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="JEON PRO 필드레슨 매니저">
+<title>JEON PRO 필드레슨 매니저 · 앱 선택</title>
+<link rel="icon" type="image/png" sizes="192x192" href="pro/icons/icon-192.png">
+<link rel="apple-touch-icon" href="pro/icons/apple-touch-icon.png">
+<style>
+:root{--green:#0d5f47;--gold:#e3b341;--ink:#122620;--muted:#4d655d}
+*{box-sizing:border-box}
+html{background:#e9f6ef;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink);font-weight:650;
+background:radial-gradient(120% 80% at 15% 0%,#dff5ea 0%,rgba(223,245,234,0) 60%),linear-gradient(160deg,#e9f6ef 0%,#eef4ff 55%,#fbf6e9 100%)}
+.wrap{max-width:880px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:30px 26px 28px;color:#fff;background:linear-gradient(135deg,#0b5a43 0%,#0e7c5d 52%,#0a4a38 100%);box-shadow:0 18px 40px #0b5a4338}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#ffe08a55,transparent 62%);pointer-events:none}
+.kicker{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.12em;padding:5px 10px;border-radius:999px;background:#ffffff1f;border:1px solid #ffe08a66;color:#ffe9a8}
+.hero h1{margin:12px 0 0;font-size:clamp(24px,5.2vw,36px);line-height:1.15;font-weight:900;word-break:keep-all}
+.hero p{margin:10px 0 0;font-weight:700;color:#dff3ea;line-height:1.55}
+.cards{display:grid;gap:14px;margin-top:18px}
+.card{display:flex;align-items:center;gap:16px;padding:18px;border-radius:22px;background:#fff;text-decoration:none;color:inherit;border:2px solid #d7e9e1;box-shadow:0 10px 26px #123c2e14;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 16px 34px #123c2e22}
+.card:active{transform:scale(.99)}
+.card img{width:88px;height:88px;border-radius:20px;flex:0 0 auto;box-shadow:0 8px 18px #0b3d2e2e}
+.card.pro{border-color:#e6cc85}
+.card.student{border-color:#b7e6cf}
+.card-body{flex:1;min-width:0}
+.badge{display:inline-block;font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 9px;letter-spacing:.04em}
+.pro .badge{background:#fbf1d6;color:#7a5510;border:1px solid #e6cc85}
+.student .badge{background:#e2f7ec;color:#0a6a4a;border:1px solid #b7e6cf}
+.card h2{margin:6px 0 4px;font-size:clamp(17px,3.6vw,21px);font-weight:900;line-height:1.25;word-break:keep-all}
+.card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5;font-weight:700}
+.go{flex:0 0 auto;font-weight:900;font-size:14px;color:#fff;background:linear-gradient(125deg,#0b6a4e,#0f8a68);padding:11px 14px;border-radius:14px;white-space:nowrap;box-shadow:0 6px 14px #0b6a4e40}
+.student .go{background:linear-gradient(125deg,#14956a,#34c08a)}
+.guide{margin-top:22px;background:#ffffffd9;border:1px solid #d7e9e1;border-radius:22px;padding:20px}
+.guide h2{margin:0 0 12px;font-size:17px;font-weight:900;color:var(--green)}
+.steps{display:grid;gap:10px}
+@media(min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+.steps>div{background:#f3faf7;border:1px solid #d7e9e1;border-radius:14px;padding:12px 14px}
+.steps b{font-size:14px;color:#0b4a38}
+.steps p{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:#33493f;font-weight:700}
+.k{display:inline-block;padding:0 6px;border-radius:6px;background:#e3efe9;font-weight:900}
+.note{margin:14px 0 0;font-size:13px;line-height:1.55;color:var(--muted);font-weight:700}
+footer{margin-top:18px;text-align:center;font-size:12px;color:#7a8f87;font-weight:700}
+@media(max-width:420px){.card{flex-wrap:wrap}.go{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <span class="kicker">PWA · 오프라인 지원</span>
+    <h1>JEON PRO 필드레슨 매니저</h1>
+    <p>프로용과 학생용 앱을 각각 홈 화면에 설치해 주소창 없는 단독 앱처럼 사용하세요.</p>
+  </header>
+
+  <section class="cards" aria-label="앱 선택">
+    <a class="card pro" href="pro/">
+      <img src="pro/icons/icon-192.png" alt="프로용 앱 아이콘" width="88" height="88">
+      <div class="card-body">
+        <span class="badge">프로용</span>
+        <h2>JEON PRO 필드레슨 매니저</h2>
+        <p>학생별 라운딩 기록 · 코칭 분석 · 학생 3명 동반 입력</p>
+      </div>
+      <span class="go" aria-hidden="true">열기 →</span>
+    </a>
+    <a class="card student" href="student/">
+      <img src="student/icons/icon-192.png" alt="학생용 앱 아이콘" width="88" height="88">
+      <div class="card-body">
+        <span class="badge">학생용</span>
+        <h2>JEON PRO 라운드 기록</h2>
+        <p>내 라운딩 기록 · 프로님께 공유</p>
+      </div>
+      <span class="go" aria-hidden="true">열기 →</span>
+    </a>
+  </section>
+
+  <section class="guide">
+    <h2>홈 화면에 설치하기</h2>
+    <div class="steps">
+      <div><b>iPhone · iPad (Safari)</b><p>공유 버튼 <span class="k">↑</span> → <b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b></p></div>
+      <div><b>Android (Chrome)</b><p>주소창 옆 메뉴 <b>⋮</b> → <b>앱 설치</b>(또는 홈 화면에 추가) → <b>설치</b></p></div>
+    </div>
+    <p class="note">한 번 열어 두면 통신이 약한 골프장에서도 오프라인으로 열립니다. 코스맵은 한 번 본 홀부터 자동으로 오프라인 저장됩니다.</p>
+  </section>
+
+  <footer>JEON PRO · 개인용 배포 페이지 (검색엔진 비노출)</footer>
+</main>
+</body>
+</html>
