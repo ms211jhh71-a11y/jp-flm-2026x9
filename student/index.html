@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0d5f47">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0E4B32">
+<meta name="color-scheme" content="light dark">
 <meta name="application-name" content="JEON PRO 라운드 기록 (학생용)">
 <meta name="apple-mobile-web-app-title" content="라운드 기록">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,6 +16,10 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<script>
+/* PWA v4.0: 저장된 테마(jp_flm_theme)를 첫 페인트 전에 적용 (기본 light · gcm_records_v5 무관) */
+(function(){try{var t='light';try{var v=localStorage.getItem('jp_flm_theme');if(v==='dark'||v==='light')t=v;}catch(e){}var d=document.documentElement;if(d&&d.setAttribute)d.setAttribute('data-theme',t);try{var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#0D1412':'#0E4B32');}catch(e){}}catch(e){}})();
+</script>
 <title>JEON PRO 필드레슨 매니저 · 학생용</title>
 <style>
 
@@ -576,11 +580,252 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .add-student-btn::before{content:none;display:none}
 .add-student-btn{white-space:nowrap;line-height:1.25;padding-left:8px;padding-right:8px}
 .section-title::before{content:none;display:none}
+
+/* ===== v4.0 테마 업그레이드 (모던 라이트 · 프리미엄 다크) — 표현 전용, 저장값·로직 무변경 ===== */
+html[data-theme="light"]{color-scheme:light;--bg:#F3F5F2;--bg-grad:linear-gradient(180deg,#F5F7F4 0%,#F1F4F0 100%);--card:#FFFFFF;--card-2:#F7F9F6;--card-3:#EEF2EE;--line:#E2E7E1;--line-2:#D5DDD5;--ink:#14251E;--ink-2:#33463D;--muted:#5E7268;--green:#0E4B32;--teal:#135D3E;--blue:#2E4D66;--gold:#B8923A;--green-soft:#E8F1EC;--green-line:#C4D9CC;--gold-soft:#F7F0DD;--gold-line:#E2D2A5;--gold-ink:#77581A;--amber-soft:#FBF2E2;--amber-line:#E8CD9E;--amber-ink:#855211;--red-soft:#FAECEA;--red-line:#EDC5C0;--red-ink:#9E2B20;--blue-soft:#EAF0F6;--blue-line:#C6D4E1;--blue-ink:#2E4D66;--neutral-soft:#EEF1F5;--neutral-line:#CED8E3;--neutral-ink:#3A4E63;--btn-ink:#FFFFFF;--btn-grad:linear-gradient(125deg,#0E4B32 0%,#186845 100%);--focus-ring:rgba(14,75,50,.24);--shadow:0 1px 2px rgba(18,34,28,.05),0 6px 18px rgba(18,34,28,.06);--shadow-sm:0 1px 3px rgba(18,34,28,.08);--seg-bg:#E8ECE7;--seg-ink:#4F6259;--seg-active-bg:#FFFFFF;--seg-active-ink:#0E4B32;--strip:#0E4B32;--hero-bg:linear-gradient(135deg,#0E4B32 0%,#135D3E 58%,#0B3C29 100%);--hero-ink:#FFFFFF;--hero-sub:#D7E8DF;--overlay:rgba(8,20,16,.58);--toast-bg:#14251E;--toast-ink:#F4F8F6;--map-frame:#FFFFFF}
+html[data-theme="dark"]{color-scheme:dark;--bg:#0D1412;--bg-grad:linear-gradient(180deg,#0D1412 0%,#0A100E 100%);--card:#141F1B;--card-2:#1A2823;--card-3:#1F302A;--line:#23332D;--line-2:#2E423A;--ink:#F0F4F2;--ink-2:#D3DEDA;--muted:#9EB0A8;--green:#2FAE7A;--teal:#1E7E57;--blue:#9EC8EE;--gold:#D4AF5A;--green-soft:#102A21;--green-line:#2C5344;--gold-soft:#2B2517;--gold-line:#4C4022;--gold-ink:#E6C777;--amber-soft:#33270F;--amber-line:#6A5322;--amber-ink:#F2C97A;--red-soft:#3A1C19;--red-line:#6E312B;--red-ink:#FFA198;--blue-soft:#172A3B;--blue-line:#2E4B66;--blue-ink:#9EC8EE;--neutral-soft:#1D2C3A;--neutral-line:#33495E;--neutral-ink:#A9C7E2;--btn-ink:#FFFFFF;--btn-grad:linear-gradient(125deg,#1E7E57 0%,#268059 100%);--focus-ring:rgba(47,174,122,.35);--shadow:0 2px 12px rgba(0,0,0,.38);--shadow-sm:0 1px 4px rgba(0,0,0,.32);--seg-bg:#0A1210;--seg-ink:#9EB0A8;--seg-active-bg:#24362F;--seg-active-ink:#F0F4F2;--strip:#0D1412;--hero-bg:linear-gradient(135deg,#12251E 0%,#1A3D2E 55%,#0D1B16 100%);--hero-ink:#F4F8F6;--hero-sub:#B8CFC5;--overlay:rgba(0,0,0,.72);--toast-bg:#253A32;--toast-ink:#F4F8F6;--map-frame:#FFFFFF}
+/* 기본 타이포그래피 · 숫자 정렬 · 배경 */
+html{background:var(--bg)}
+body{background:var(--bg-grad);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Pretendard Variable","Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+body::before{background:var(--strip)}
+button{background:var(--btn-grad);color:var(--btn-ink)}
+/* 히어로 헤더 · 테마 토글 버튼 */
+.hero{background:var(--hero-bg);color:var(--hero-ink);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:24px 68px 24px 22px;box-shadow:0 14px 30px rgba(11,61,42,.20),inset 0 -3px 0 0 var(--gold)}
+.hero h1{color:var(--hero-ink);text-shadow:none}
+.hero p{color:var(--hero-sub);background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20)}
+.hero::after{right:10px;top:auto;bottom:6px;transform:none;font-size:42px;opacity:.14}
+.mode-badge{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.30);color:#fff}
+.theme-toggle{position:absolute;top:12px;right:12px;z-index:4;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18);-webkit-tap-highlight-color:transparent}
+.theme-toggle:active{transform:scale(.94)}
+.theme-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+html[data-theme="light"] .theme-icon-sun{display:none}
+html[data-theme="dark"] .theme-icon-moon{display:none}
+/* 탭 바: iOS 세그먼트 컨트롤 */
+nav.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:100%;padding:4px;background:var(--seg-bg);border:1px solid var(--line);border-radius:16px;box-shadow:none}
+nav.tabs button{min-height:44px;padding:9px 6px;border-radius:12px;border:0;background:transparent;color:var(--seg-ink);font-size:13px;font-weight:850;box-shadow:none}
+nav.tabs button.active{background:var(--seg-active-bg);color:var(--seg-active-ink);border-color:transparent;box-shadow:var(--shadow-sm)}
+@media(max-width:420px){nav.tabs button{min-height:44px;padding:8px 4px;font-size:12.5px}}
+/* 룰북 바 */
+.rulebook-bar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 10px 8px 12px;box-shadow:var(--shadow-sm)}
+.rulebook-hint{color:var(--muted)}
+.rulebook-open-btn{min-height:44px;background:var(--btn-grad);color:#fff;border:1px solid rgba(255,255,255,.10);box-shadow:0 4px 12px rgba(14,75,50,.20)}
+/* 패널 · 섹션 */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px;box-shadow:var(--shadow);color:var(--ink)}
+.panel h2{color:var(--green)}
+.panel>h3{color:var(--green)}
+.form-section + .form-section{border-top:1px dashed var(--line)}
+.section-hint{color:var(--muted)}
+.section-title{color:var(--green);border-left:3px solid var(--gold);background:linear-gradient(90deg,var(--gold-soft) 0%,transparent 82%)}
+.section-title .num{background:var(--gold-soft);color:var(--gold-ink);border:1px solid var(--gold-line);box-shadow:none}
+/* 라벨 · 입력칸 */
+label,.field-label,.teebox-field .field-label,.obrule-field .field-label{color:var(--ink-2)}
+input,select,textarea{background:var(--card);color:var(--ink);border:1.5px solid var(--line-2);border-radius:12px}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.85}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px var(--focus-ring)}
+/* 빠른 타수 · 티 구분 · OB 규칙 */
+.quick-btn{background:var(--card-2);color:var(--ink);border:1.5px solid var(--line-2);border-radius:12px;box-shadow:none}
+.quick-btn small{color:var(--muted);opacity:1}
+.quick-btn.active{background:var(--btn-grad);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(14,75,50,.20)}
+.quick-btn.active small{color:rgba(255,255,255,.86)}
+.quick-hint{color:var(--muted)}
+.teebox-chip,.obrule-chip{background:var(--card-2);color:var(--ink);border:1.5px solid var(--line-2);box-shadow:none}
+.teebox-chip.active{background:var(--btn-grad);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(14,75,50,.22)}
+.obrule-chip.active{background:linear-gradient(125deg,#9A3D05,#B4570A);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(154,61,5,.22)}
+.teebox-tag{background:var(--blue-soft);color:var(--blue-ink);border-color:var(--blue-line)}
+.obrule-hint,.student-limit-hint{color:var(--muted)}
+/* 동반 학생 입력 · 학생 탭 */
+.remove-student-btn{background:var(--red-soft);border:1.5px solid var(--red-line);color:var(--red-ink);box-shadow:none}
+.add-student-btn{background:var(--green-soft);color:var(--green);border:1.5px dashed var(--green-line);box-shadow:none}
+input.active-student{border-color:var(--green);box-shadow:0 0 0 3px var(--focus-ring)}
+.student-tabs{background:var(--card-2);border:1px solid var(--line);border-radius:16px}
+.student-tabs button{background:var(--card);border:1.5px solid var(--line-2);color:var(--ink);box-shadow:none}
+.student-tabs button.active{background:var(--btn-grad);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(14,75,50,.22)}
+/* 코스맵 카드 */
+.course-map-card,.green-pad-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px}
+.cm-title{color:var(--green)}
+.cm-sub,.cm-img-caption,.cm-empty{color:var(--muted)}
+.cm-toggle{background:var(--card-2);color:var(--ink);border:1.5px solid var(--line-2);border-radius:999px}
+.cm-chip{background:var(--card-2);border:1px solid var(--line);color:var(--ink)}
+.cm-chip-par{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
+.cm-chip-tee{background:var(--blue-soft);color:var(--blue-ink);border-color:var(--blue-line)}
+.cm-chip-basis{color:var(--muted)}
+.cm-tip{background:var(--card-2);border:1px solid var(--line);color:var(--ink)}
+.cm-source a{color:var(--green)}
+.cm-pin-mode{background:var(--card-2);color:var(--ink);border:1.5px solid var(--line-2);box-shadow:none}
+.cm-pin-mode.active{background:var(--btn-grad);color:#fff;border-color:transparent}
+.cm-pin-mode.cm-mode-tee.active{background:linear-gradient(135deg,#1D4ED8,#1E40AF);box-shadow:0 4px 12px rgba(29,78,216,.25)}
+.cm-pin-mode.cm-mode-second.active{background:linear-gradient(135deg,#047857,#065F46);box-shadow:0 4px 12px rgba(4,120,87,.25)}
+.cm-pin-mode.cm-mode-third.active{background:linear-gradient(135deg,#6D28D9,#5B21B6);box-shadow:0 4px 12px rgba(109,40,217,.25)}
+.cm-pin-mode.cm-mode-fourth.active{background:linear-gradient(135deg,#BE185D,#9D174D);box-shadow:0 4px 12px rgba(190,24,93,.25)}
+.cm-pin-mode.cm-mode-fifth.active{background:linear-gradient(135deg,#B45309,#92400E);box-shadow:0 4px 12px rgba(180,83,9,.25)}
+.cm-pin-clear{background:var(--red-soft);border:1.5px solid var(--red-line);color:var(--red-ink);box-shadow:none}
+.cm-zoom-open{background:var(--blue-soft);border:1.5px solid var(--blue-line);color:var(--blue-ink);box-shadow:none}
+.cm-stage,.gp-stage{background:var(--map-frame);box-shadow:inset 0 0 0 1px var(--line),0 3px 10px rgba(0,0,0,.08);border-radius:14px}
+#cmImg{background:#fff}
+.cm-shot-chips{background:var(--card-2);border:1px solid var(--line);border-radius:14px}
+.cm-chip-title{color:var(--green)}
+.cm-club-group{border-top:1px dashed var(--line)}
+.club-select,.club-dist-input{background:var(--card);border:1.5px solid var(--line-2);color:var(--ink)}
+.club-dist-btn{background:var(--card);border:1px solid var(--line-2);color:var(--ink);box-shadow:none}
+.club-dist-btn:active{background:var(--green-soft)}
+.cm-select-chip{background:var(--card);border:1.5px solid var(--line-2);color:var(--ink);box-shadow:none}
+.cm-select-chip.active{background:var(--btn-grad);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(14,75,50,.22)}
+.cm-select-chip[data-cat="good"]{background:var(--green-soft);border-color:var(--green-line);color:var(--green)}
+.cm-select-chip[data-cat="good"].active{background:linear-gradient(125deg,#0E7A52,#0A6644);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(14,122,82,.24)}
+.cm-select-chip[data-cat="warn"]{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber-ink)}
+.cm-select-chip[data-cat="warn"].active{background:linear-gradient(125deg,#B45309,#92400E);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(180,83,9,.24)}
+.cm-select-chip[data-cat="danger"]{background:var(--red-soft);border-color:var(--red-line);color:var(--red-ink)}
+.cm-select-chip[data-cat="danger"].active{background:linear-gradient(125deg,#B91C1C,#7F1D1D);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(185,28,28,.24)}
+.cm-select-chip[data-cat="hazard"]{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue-ink)}
+.cm-select-chip[data-cat="hazard"].active{background:linear-gradient(125deg,#1E4E79,#173E62);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(30,78,121,.24)}
+.cm-select-chip[data-cat="neutral"]{background:var(--neutral-soft);border-color:var(--neutral-line);color:var(--neutral-ink)}
+.cm-select-chip[data-cat="neutral"].active{background:linear-gradient(125deg,#3A4E63,#2E4D66);border-color:transparent;color:#fff;box-shadow:0 4px 12px rgba(58,78,99,.24)}
+.approach-band-summary{background:var(--card-2);border:1px solid var(--line)}
+.approach-band-title{color:var(--green)}
+.approach-band-row{color:var(--ink)}
+.cm-rule-badge,.direct-rule-guide{background:var(--red-soft);border-color:var(--red-line);color:var(--red-ink)}
+.cm-rule-badge.is-info{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue-ink)}
+.zoom-reset{background:var(--card);color:var(--ink);border:1.5px solid var(--line-2)}
+/* 그린 패드 */
+.gp-sub{color:var(--muted)}
+.gp-mode{background:var(--card-2);border:1.5px solid var(--line-2);color:var(--ink);box-shadow:none}
+.gp-mode.active{background:var(--btn-grad);border-color:transparent;color:#fff}
+.gp-clear{background:var(--red-soft);border:1.5px solid var(--red-line);color:var(--red-ink);box-shadow:none}
+.gp-direction{background:var(--card-2);border:1px solid var(--line);color:var(--green)}
+.cm-mini-stage{border-color:var(--line)}
+/* 자동 타수 요약 바 */
+.auto-score-bar{background:var(--card-2);border:1.5px solid var(--line);color:var(--muted)}
+.auto-score-text{color:var(--green)}
+.auto-score-bar.has-penalty{background:var(--amber-soft);border-color:var(--amber-line);color:var(--amber-ink)}
+.auto-score-bar.has-penalty .auto-score-text{color:var(--amber-ink)}
+.auto-score-bar.manual{background:var(--blue-soft);border-color:var(--blue-line);color:var(--blue-ink)}
+.auto-penalty-chip{background:var(--amber-soft);color:var(--amber-ink);border:1px solid var(--amber-line)}
+.auto-apply-btn{background:var(--btn-grad);color:#fff}
+/* 라운딩 분석 · 통계 */
+.stat{background:var(--card-2);border:1px solid var(--line);border-radius:16px}
+.stat b{color:var(--green)}
+.stat span{color:var(--ink-2)}
+.par-badge{background:var(--card);color:var(--green);border:1px solid var(--green-line)}
+.par-badge.over{background:var(--amber-soft);color:var(--amber-ink);border-color:var(--amber-line)}
+.par-badge.under{background:var(--blue-soft);color:var(--blue-ink);border-color:var(--blue-line)}
+.report-btn{background:var(--btn-grad);color:#fff;box-shadow:0 4px 12px rgba(14,75,50,.20)}
+.scorecard-summary span{background:var(--green-soft);color:var(--green)}
+.scorecard-title{color:var(--green)}
+.scorecard-title span{color:var(--muted)}
+table.scorecard{background:var(--card);color:var(--ink)}
+table.scorecard th,table.scorecard td{border-color:var(--line);color:var(--ink)}
+table.scorecard thead th{background:var(--card-2);color:var(--ink)}
+table.scorecard .sc-rowlabel{background:var(--card-2);color:var(--ink)}
+table.scorecard .sc-total{background:var(--card-3);color:var(--ink)}
+table.scorecard .sc-total small{color:var(--muted)}
+table.scorecard .sc-empty{color:var(--muted);opacity:.6}
+.score-badge.is-birdie{background:var(--blue-soft);color:var(--blue-ink);border-color:var(--blue-line)}
+.score-badge.is-par{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
+.score-badge.is-bogey{background:var(--amber-soft);color:var(--amber-ink);border-color:var(--amber-line)}
+.score-badge.is-double{background:var(--red-soft);color:var(--red-ink);border-color:var(--red-line)}
+.metric{background:var(--card-2);border:1px solid var(--line);border-radius:12px}
+.metric b{color:var(--green)}
+.metric span{color:var(--ink-2)}
+.metric small{color:var(--muted)}
+.metric .diff-tag{color:var(--ink)}
+.chart-row{color:var(--ink)}
+.chart-row > b small{color:var(--muted)}
+.bar-track{background:var(--card-3)}
+.bar{background:linear-gradient(90deg,#135D3E,#1B7A52)}
+html[data-theme="dark"] .bar{background:linear-gradient(90deg,#1E7E57,#3FBF8A)}
+.trend-card{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.notice,#summary{background:var(--gold-soft);border:1px solid var(--gold-line);color:var(--ink);border-radius:14px}
+/* 보관함 · 홀 상세 */
+.archive-table th,.archive-table td{border-color:var(--line);color:var(--ink)}
+.archive-table th{background:var(--card-2)}
+.round-detail{border-top-color:var(--line)}
+.archive-hole{background:var(--card-2);color:var(--ink)}
+.archive-card{background:var(--card-2);border-color:var(--line)}
+.archive-card[open]{border-color:var(--green-line);box-shadow:var(--shadow-sm)}
+.archive-card-focus{border-color:var(--green)!important;box-shadow:0 0 0 3px var(--focus-ring)!important}
+.archive-meta{color:var(--muted)}
+.delete-round{background:linear-gradient(125deg,#B91C1C,#7F1D1D);color:#fff}
+.archive-holes div{background:var(--card);color:var(--ink)}
+.hole-detail{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.hole-detail-body{color:var(--ink)}
+.hole-detail-memo{background:var(--card-2)}
+.hole-list{color:var(--ink)}
+.archive-reset{border-top-color:var(--line)}
+.archive-reset-title{color:var(--muted)}
+.toggle-round{background:var(--btn-grad);color:#fff}
+/* 백업 · 공유 */
+.backup-btn-export{background:var(--btn-grad);color:#fff}
+.backup-btn-import{background:var(--card-2);color:var(--ink);border:1.5px solid var(--line-2);box-shadow:none}
+.backup-status{background:var(--green-soft);color:var(--ink)}
+.share-box{background:var(--card-2);border:1px solid var(--gold-line);border-radius:16px}
+.share-title{color:var(--gold-ink)}
+.share-json-btn{background:linear-gradient(125deg,#9A3D05,#B4570A);color:#fff}
+.share-status{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+/* 저장 · 액션 버튼 */
+#save{background:var(--btn-grad);color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 20px rgba(14,75,50,.22),inset 0 1px 0 rgba(255,255,255,.18)}
+#save:active{transform:translateY(2px) scale(.99)}
+#clearHole,.btn-clear-hole{background:var(--red-soft);color:var(--red-ink);border:1.5px solid var(--red-line);box-shadow:none}
+#clearHole[class*="armed"],.btn-clear-hole.two-tap-armed{background:linear-gradient(125deg,#C81E12,#8F1308);color:#fff;border-color:#8F1308;box-shadow:0 6px 16px rgba(180,35,24,.25)}
+#resetRound,.reset-round-btn{background:var(--card-2);color:var(--ink);border:1.5px solid var(--line-2);box-shadow:none}
+#resetRound[class*="armed"],.reset-round-btn.two-tap-armed{background:linear-gradient(125deg,#C81E12,#8F1308);color:#fff;border-color:#8F1308}
+#roundCompleteCheck,.round-complete-btn{background:var(--btn-grad);color:#fff;box-shadow:0 6px 16px rgba(14,75,50,.22)}
+#roundCompleteEdit,.rc-btn-edit{background:var(--card-2);color:var(--ink);border:1.5px solid var(--line-2);box-shadow:none}
+#roundCompleteArchive,.rc-btn-archive{background:var(--btn-grad);color:#fff}
+/* 토스트 · 오류 바 */
+.toast{background:var(--toast-bg);color:var(--toast-ink);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 26px rgba(0,0,0,.30)}
+.app-error-bar{background:var(--red-soft);border:1px solid var(--red-line);color:var(--red-ink)}
+/* 모달: 코스맵 크게 보기 · 룰북 · 18홀 완주 (v3.15 safe-area · 44px 규칙은 위 PWA CSS 유지) */
+.cm-modal,.rb-modal,.rc-modal{background:var(--overlay)}
+.cm-modal-caption{color:#E8F0EC}
+.cm-modal-inner img{background:#fff}
+.cm-modal-close{background:#fff;color:#14251E}
+.rb-sheet{background:var(--card);color:var(--ink)}
+.rb-head{background:var(--hero-bg);color:#fff}
+.rb-title{color:#fff}
+.rb-sub{color:rgba(255,255,255,.86)}
+.rb-close{background:#fff;color:#14251E}
+.rb-tools{background:var(--card-2);border-bottom:1px solid var(--line)}
+.rb-search{background:var(--card);border:1.5px solid var(--line-2);color:var(--ink)}
+.rb-search-clear{background:var(--card-2);color:var(--ink);border:1px solid var(--line)}
+.rb-filter{background:var(--card);border:1.5px solid var(--line-2);color:var(--ink);box-shadow:none}
+.rb-filter.active{background:var(--btn-grad);border-color:transparent;color:#fff}
+.rb-count{color:var(--muted)}
+.rb-item{background:var(--card);border:1px solid var(--line)}
+.rb-item.open{border-color:var(--green-line);box-shadow:var(--shadow-sm)}
+.rb-item-head{background:var(--card-2);color:var(--ink)}
+.rb-item.open .rb-item-head{background:var(--green-soft)}
+.rb-item-chev{color:var(--muted)}
+.rb-item-body{background:var(--card);border-top:1px solid var(--line);color:var(--ink)}
+.rb-item-body b{color:var(--green)}
+.rb-badge.is-free{background:var(--green-soft);color:var(--green);border-color:var(--green-line)}
+.rb-badge.is-one{background:var(--amber-soft);color:var(--amber-ink);border-color:var(--amber-line)}
+.rb-badge.is-two{background:var(--red-soft);color:var(--red-ink);border-color:var(--red-line)}
+.rb-badge.is-local{background:var(--blue-soft);color:var(--blue-ink);border-color:var(--blue-line)}
+.rb-warn{background:var(--amber-soft);border:1px solid var(--amber-line);color:var(--amber-ink)}
+.rb-tip{background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-ink)}
+.rb-tip b{color:var(--blue-ink)}
+.rb-empty{background:var(--card-2);border-color:var(--line-2);color:var(--muted)}
+.rb-source{background:var(--card-2);border-top:1px solid var(--line);color:var(--muted)}
+.rc-sheet{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.rc-title{color:var(--green)}
+.rc-sub{color:var(--muted)}
+.rc-info{background:var(--card-2);border:1px solid var(--line)}
+.rc-row span{color:var(--muted)}
+.rc-row b{color:var(--ink)}
+.rc-stat{background:var(--card-2);border:1px solid var(--line)}
+.rc-stats .rc-stat:nth-child(1){background:var(--green-soft);border-color:var(--green-line)}
+.rc-stats .rc-stat:nth-child(2){background:var(--blue-soft);border-color:var(--blue-line)}
+.rc-stats .rc-stat:nth-child(3){background:var(--gold-soft);border-color:var(--gold-line)}
+.rc-stat b{color:var(--green)}
+.rc-stats .rc-stat:nth-child(2) b{color:var(--blue-ink)}
+.rc-stats .rc-stat:nth-child(3) b{color:var(--gold-ink)}
+.rc-stat span{color:var(--ink-2);opacity:1}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header class="hero">
+<button type="button" id="themeToggle" class="theme-toggle" aria-label="다크 모드로 전환" title="다크 모드로 전환" aria-pressed="false"><span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span><span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span></button>
 <h1>⛳ JEON PRO 필드레슨 매니저<span class="mode-badge">학생용</span></h1>
 <p>내 라운딩 기록 · 프로님께 공유</p>
 </header>
@@ -1090,7 +1335,27 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
   }else{reg();}
 })();
 </script>
-</body>
+
+<script>
+/* PWA v4.0: 라이트·다크 테마 토글 버튼 (jp_flm_theme 저장 · theme-color 동기화 · gcm_records_v5 무관) */
+(function(){
+  var KEY='jp_flm_theme';
+  var META={light:'#0E4B32',dark:'#0D1412'};
+  function cur(){try{return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';}catch(e){return 'light';}}
+  function apply(t,persist){
+    t=(t==='dark')?'dark':'light';
+    try{document.documentElement.setAttribute('data-theme',t);}catch(e){}
+    try{var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',META[t]);}catch(e){}
+    try{var b=document.getElementById('themeToggle');if(b){var label=(t==='dark')?'라이트 모드로 전환':'다크 모드로 전환';b.setAttribute('aria-label',label);b.setAttribute('title',label);b.setAttribute('aria-pressed',t==='dark'?'true':'false');}}catch(e){}
+    if(persist){try{localStorage.setItem(KEY,t);}catch(e){}}
+  }
+  function init(){
+    apply(cur(),false);
+    try{var b=document.getElementById('themeToggle');if(b&&b.addEventListener)b.addEventListener('click',function(){apply(cur()==='dark'?'light':'dark',true);});}catch(e){}
+  }
+  try{if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();}catch(e){}
+})();
+</script></body>
 <script>
 /* v3 현장 진단용: JS 오류가 있을 때만 화면 아래에 작은 한 줄을 표시 (정상 시 완전히 숨김) */
 (function(){

@@ -10,7 +10,7 @@
 
 var APP_NAME = 'JEON PRO 라운드 기록 (학생용)';
 var SHELL_CACHE_PREFIX = 'jp-stu-shell-';
-var SHELL_CACHE = SHELL_CACHE_PREFIX + 'v2';
+var SHELL_CACHE = SHELL_CACHE_PREFIX + 'v3';
 var MAP_CACHE_PREFIX = 'jp-maps-';
 var MAP_CACHE = MAP_CACHE_PREFIX + 'v1';
 
