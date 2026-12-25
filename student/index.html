@@ -561,6 +561,21 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 @media(min-width:960px){.wrap{padding-left:calc(28px + env(safe-area-inset-left,0px));padding-right:calc(28px + env(safe-area-inset-right,0px))}}
 .toast{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 .app-error-bar{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+/* 모달·전체화면 오버레이(v3.15): 아이폰 standalone의 상태바·다이나믹 아일랜드 뒤로 헤더·닫기 버튼이 숨지 않도록 상단 안전여백 확보 */
+.rb-modal{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-sizing:border-box}
+.rb-sheet{height:100%;max-height:100%}
+@media(min-width:650px){.rb-modal{padding:calc(18px + env(safe-area-inset-top,0px)) calc(18px + env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) calc(18px + env(safe-area-inset-left,0px))}.rb-sheet{height:auto;max-height:min(920px,calc(100dvh - 36px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}}
+.cm-modal{padding:calc(14px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))}
+.rc-modal{padding:calc(16px + env(safe-area-inset-top,0px)) calc(16px + env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) calc(16px + env(safe-area-inset-left,0px))}
+/* 닫기·지우기 버튼(v3.15): 항상 잘 보이고 누르기 쉬운 최소 44x44px */
+.rb-close{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;font-size:14px;line-height:1.2}
+.rb-search-clear{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 10px;line-height:1.2}
+.rb-search{padding-right:54px}
+.cm-modal-close{min-width:44px;min-height:44px;padding:10px 22px;font-size:14px;line-height:1.2}
+/* 표시 다듬기(v3.15): '＋ + 동반 학생 추가' 더하기 중복 제거 · 한 줄 고정 / '1. 기본 정보' 제목 옆 중복 이모지 박스 정리 */
+.add-student-btn::before{content:none;display:none}
+.add-student-btn{white-space:nowrap;line-height:1.25;padding-left:8px;padding-right:8px}
+.section-title::before{content:none;display:none}
 </style>
 </head>
 <body>
@@ -1045,8 +1060,30 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 /* PWA: 서비스 워커 등록 (오프라인 지원 · 등록 실패해도 앱 동작에는 영향 없음) */
 (function(){
   if(typeof navigator==='undefined'||!('serviceWorker' in navigator))return;
+  var hadController=!!navigator.serviceWorker.controller;
   function reg(){
-    try{navigator.serviceWorker.register('./sw.js').catch(function(){});}catch(_){}
+    try{
+      navigator.serviceWorker.register('./sw.js').then(function(registration){
+        try{
+          if(registration&&typeof registration.update==='function')registration.update().catch(function(){});
+          if(typeof document!=='undefined'&&document&&typeof document.addEventListener==='function'){
+            document.addEventListener('visibilitychange',function(){
+              if(document.visibilityState==='visible'){
+                try{registration.update().catch(function(){});}catch(_){}
+              }
+            });
+          }
+        }catch(_){}
+      }).catch(function(){});
+    }catch(_){}
+  }
+  /* 새 서비스 워커가 제어를 넘겨받으면(업데이트 설치 완료) 한 번만 새로고침해 최신 화면을 보여 준다 */
+  if(typeof navigator.serviceWorker.addEventListener==='function'){
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(!hadController)return;
+      hadController=false;
+      try{if(typeof location!=='undefined'&&location&&typeof location.reload==='function')location.reload();}catch(_){}
+    });
   }
   if(typeof window!=='undefined'&&window&&typeof window.addEventListener==='function'){
     if(document.readyState==='complete')reg();else window.addEventListener('load',reg);

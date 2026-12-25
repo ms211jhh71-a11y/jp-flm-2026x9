@@ -4,13 +4,13 @@
  * - index.html(네비게이션): network-first → 최신 반영 + 실패 시 캐시 fallback
  * - manifest.json·icons 등 정적 자원: stale-while-revalidate
  * - 코스맵 캐시(jp-maps-v1)는 프로용·학생용이 같은 출처에서 공유한다.
- *   캐시 버전을 올릴 때 세 상수(SHELL/MAP)를 함께 올린다.
+ *   앱 셸(HTML/CSS/JS)이 바뀌면 SHELL_CACHE 버전을 올린다. 코스맵 이미지가 바뀔 때만 MAP_CACHE 도 올린다.
  */
 'use strict';
 
 var APP_NAME = 'JEON PRO 필드레슨 매니저 (프로용)';
 var SHELL_CACHE_PREFIX = 'jp-pro-shell-';
-var SHELL_CACHE = SHELL_CACHE_PREFIX + 'v1';
+var SHELL_CACHE = SHELL_CACHE_PREFIX + 'v2';
 var MAP_CACHE_PREFIX = 'jp-maps-';
 var MAP_CACHE = MAP_CACHE_PREFIX + 'v1';
 
